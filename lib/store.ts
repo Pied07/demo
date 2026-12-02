@@ -8,19 +8,24 @@ export type Store = { settings: { businessName: string; tagline: string; about: 
 const file = path.join(process.cwd(), "data", "store.json");
 const blobPath = "northstar/store.json";
 
-async function getBlobStore(): Promise<Store> {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
-    throw new Error("Vercel Blob is not connected. Attach a private Blob store to this project so BLOB_READ_WRITE_TOKEN is available.");
+function blobOptions() {
+  const storeId = process.env.BLOB_READ_WRITE_TOKEN_STORE_ID ?? process.env.BLOB_STORE_ID;
+  if (!storeId) {
+    throw new Error("Vercel Blob store ID is missing. Connect the Blob store to this project and redeploy.");
   }
-  const existing = await get(blobPath, { access: "private", useCache: false });
+  return { access: "private" as const, storeId };
+}
+
+async function getBlobStore(): Promise<Store> {
+  const existing = await get(blobPath, { ...blobOptions(), useCache: false });
   if (existing?.statusCode === 200) return JSON.parse(await new Response(existing.stream).text()) as Store;
 
   const initial = structuredClone(seedData) as Store;
   try {
-    await put(blobPath, JSON.stringify(initial, null, 2), { access: "private", contentType: "application/json" });
+    await put(blobPath, JSON.stringify(initial, null, 2), { ...blobOptions(), contentType: "application/json" });
     return initial;
   } catch {
-    const created = await get(blobPath, { access: "private", useCache: false });
+    const created = await get(blobPath, { ...blobOptions(), useCache: false });
     if (created?.statusCode === 200) return JSON.parse(await new Response(created.stream).text()) as Store;
     throw new Error("Could not initialize the demo data in Vercel Blob.");
   }
@@ -33,11 +38,8 @@ export async function getStore(): Promise<Store> {
 
 export async function saveStore(data: Store) {
   if (process.env.VERCEL === "1") {
-    if (!process.env.BLOB_READ_WRITE_TOKEN) {
-      throw new Error("Vercel Blob is not connected. Attach a private Blob store to this project so BLOB_READ_WRITE_TOKEN is available.");
-    }
     await put(blobPath, JSON.stringify(data, null, 2), {
-      access: "private",
+      ...blobOptions(),
       contentType: "application/json",
       allowOverwrite: true,
     });
