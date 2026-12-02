@@ -1,0 +1,215 @@
+{
+  "settings": {
+    "businessName": "Northstar Studio",
+    "tagline": "Thoughtful goods for everyday living.",
+    "about": "We make considered essentials for modern homes and thoughtful gifting.",
+    "email": "hello@northstar.example",
+    "phone": "+1 (415) 555-0198",
+    "address": "48 Market Street, San Francisco, CA",
+    "currency": "USD",
+    "username": "admin",
+    "password": "admin"
+  },
+  "processedSales": [
+    "NS-1048",
+    "NS-1047",
+    "NS-1046",
+    "NS-1045",
+    "NS-1044",
+    "SA-183362"
+  ],
+  "sales": [
+    {
+      "customer": "test",
+      "date": "2026-12-03",
+      "items": "Hand-thrown ceramic vase x 2",
+      "quantity": "2",
+      "amount": "240.00",
+      "status": "Paid",
+      "id": "SA-183362"
+    },
+    {
+      "id": "NS-1048",
+      "customer": "Olivia Chen",
+      "date": "2026-11-29",
+      "amount": 1280,
+      "status": "Paid",
+      "items": "Ceramic vase × 4"
+    },
+    {
+      "id": "NS-1047",
+      "customer": "Noah Williams",
+      "date": "2026-11-27",
+      "amount": 845,
+      "status": "Pending",
+      "items": "Linen throw × 5"
+    },
+    {
+      "id": "NS-1046",
+      "customer": "Mia Patel",
+      "date": "2026-11-25",
+      "amount": 2190,
+      "status": "Paid",
+      "items": "Table lamp × 6"
+    },
+    {
+      "id": "NS-1045",
+      "customer": "Ethan Brooks",
+      "date": "2026-11-23",
+      "amount": 560,
+      "status": "Paid",
+      "items": "Stoneware set × 2"
+    },
+    {
+      "id": "NS-1044",
+      "customer": "Ava Martinez",
+      "date": "2026-11-20",
+      "amount": 1540,
+      "status": "Pending",
+      "items": "Wool blanket × 4"
+    }
+  ],
+  "customers": [
+    {
+      "name": "test",
+      "email": "test@gmail.com",
+      "phone": "1111111111",
+      "orders": 1,
+      "spent": 240,
+      "id": "CU-417277"
+    },
+    {
+      "id": "C-201",
+      "name": "Olivia Chen",
+      "email": "olivia@example.com",
+      "phone": "+1 415 555 0101",
+      "orders": 4,
+      "spent": 4820
+    },
+    {
+      "id": "C-202",
+      "name": "Noah Williams",
+      "email": "noah@example.com",
+      "phone": "+1 415 555 0102",
+      "orders": 2,
+      "spent": 1630
+    },
+    {
+      "id": "C-203",
+      "name": "Mia Patel",
+      "email": "mia@example.com",
+      "phone": "+1 415 555 0103",
+      "orders": 6,
+      "spent": 7210
+    },
+    {
+      "id": "C-204",
+      "name": "Ethan Brooks",
+      "email": "ethan@example.com",
+      "phone": "+1 415 555 0104",
+      "orders": 1,
+      "spent": 560
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "S-101",
+      "name": "Clay & Co.",
+      "contact": "Sam Rivera",
+      "email": "orders@clayco.example",
+      "phone": "+1 415 555 1101",
+      "products": "Ceramics"
+    },
+    {
+      "id": "S-102",
+      "name": "Woven House",
+      "contact": "Priya Shah",
+      "email": "hello@woven.example",
+      "phone": "+1 415 555 1102",
+      "products": "Textiles"
+    },
+    {
+      "id": "S-103",
+      "name": "Bright Studio",
+      "contact": "Leo Martin",
+      "email": "team@bright.example",
+      "phone": "+1 415 555 1103",
+      "products": "Lighting"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "P-301",
+      "name": "Hand-thrown ceramic vase",
+      "category": "Home décor",
+      "stock": 6,
+      "alert": 10,
+      "price": 120,
+      "supplier": "Clay & Co."
+    },
+    {
+      "id": "P-302",
+      "name": "Linen throw blanket",
+      "category": "Textiles",
+      "stock": 24,
+      "alert": 8,
+      "price": 169,
+      "supplier": "Woven House"
+    },
+    {
+      "id": "P-303",
+      "name": "Arc table lamp",
+      "category": "Lighting",
+      "stock": 5,
+      "alert": 6,
+      "price": 365,
+      "supplier": "Bright Studio"
+    },
+    {
+      "id": "P-304",
+      "name": "Stoneware dinner set",
+      "category": "Kitchen",
+      "stock": 16,
+      "alert": 5,
+      "price": 280,
+      "supplier": "Clay & Co."
+    },
+    {
+      "id": "P-305",
+      "name": "Merino wool blanket",
+      "category": "Textiles",
+      "stock": 3,
+      "alert": 5,
+      "price": 385,
+      "supplier": "Woven House"
+    }
+  ],
+  "users": [
+    {
+      "id": "U-001",
+      "name": "Admin",
+      "email": "admin@northstar.example",
+      "role": "Administrator"
+    }
+  ],
+  "enquiries": [
+    {
+      "name": "Sandipan Adhikary",
+      "email": "test1@gmail.com",
+      "phone": "1234567890",
+      "message": "test",
+      "date": "2026-12-02",
+      "status": "New",
+      "id": "EN-581600"
+    },
+    {
+      "id": "ENQ-001",
+      "name": "Jamie Taylor",
+      "email": "jamie@example.com",
+      "phone": "+1 415 555 0144",
+      "message": "I’d love to know more about a custom wholesale order.",
+      "date": "2026-11-30",
+      "status": "New"
+    }
+  ]
+}
