@@ -3547,16 +3547,165 @@
 }
 
 /* ==================== FOOTERS (DISTINCT PER INDUSTRY) ==================== */
-.industry-footer {
-  padding: clamp(48px, 6vw, 72px) var(--gutter) 28px;
+/* Override global unscoped footer { display: flex } from globals.css */
+.business-site .industry-footer,
+footer.industry-footer {
+  display: block;
+  padding: clamp(48px, 6vw, 76px) var(--gutter) 28px;
   background: var(--dark);
   color: var(--dark-ink);
   border-top: 4px solid var(--accent);
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+  width: 100%;
+}
+.business-site .industry-footer .footer-base > span:nth-child(2) {
+  display: inline;
 }
 .industry-footer.footer-dental {
   background: #e5f5f2;
   color: var(--ink);
   border-top: 1px solid var(--line);
+  border-radius: 36px 36px 0 0;
+  margin-top: 24px;
+}
+.industry-footer.footer-manufacturing {
+  background: #0d1014;
+  color: #e4e8ee;
+  border-top: 4px solid var(--accent);
+  padding-top: 0;
+}
+.industry-footer.footer-hardware {
+  background: #0d1629;
+  color: #e2e8f5;
+  border-top: 4px solid var(--accent);
+  padding-top: 0;
+}
+.industry-footer.footer-fmcg {
+  background: #22301b;
+  color: #f4eee1;
+  border-top: 0;
+  border-radius: 32px 32px 0 0;
+  margin-top: 24px;
+}
+.industry-footer.footer-hotel {
+  background: #171310;
+  color: #ede4d6;
+  border-top: 1px solid rgba(192, 152, 92, 0.35);
+}
+.footer-utility-bar {
+  margin: 0 calc(var(--gutter) * -1) clamp(40px, 5vw, 56px);
+  padding: 16px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--font-code);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.footer-hardware .footer-utility-bar {
+  background: var(--accent-alt);
+  color: #fff;
+}
+.footer-manufacturing .footer-utility-bar {
+  background: #161b22;
+  color: #d0d7e0;
+  border-bottom: 1px solid #2b313a;
+}
+.footer-utility-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  background: var(--accent);
+  color: #fff !important;
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: var(--radius-btn);
+  white-space: nowrap;
+}
+.footer-utility-cta:hover {
+  background: #fff;
+  color: var(--ink) !important;
+}
+.footer-hotel-crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+.footer-hotel-rule {
+  flex: 1;
+  max-width: 240px;
+  height: 1px;
+  background: rgba(192, 152, 92, 0.45);
+}
+.footer-hotel-monogram {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-style: italic;
+}
+.footer-dental-cta {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 1 !important;
+}
+.footer-dental-cta:hover {
+  background: var(--ink);
+  color: #fff !important;
+}
+.footer-fmcg .footer-style-tag {
+  border-radius: 999px;
+  border-color: rgba(244, 238, 225, 0.35);
+  color: #f4eee1;
+}
+.footer-dental .footer-style-tag {
+  border-radius: 999px;
+  border-color: var(--accent);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+}
+.footer-manufacturing .footer-style-tag {
+  font-family: var(--font-code);
+  border-color: var(--accent);
+  color: #ff9f6a;
+}
+.footer-hardware .footer-style-tag {
+  font-family: var(--font-code);
+  border-radius: 4px;
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fbbf24;
+}
+.footer-hotel .footer-col > span {
+  color: var(--accent);
+  font-family: var(--font-body);
+  letter-spacing: 0.22em;
+}
+.footer-hotel .footer-base {
+  border-top-color: rgba(192, 152, 92, 0.25);
 }
 .industry-footer.footer-dental .footer-col span,
 .industry-footer.footer-dental .footer-base {
@@ -3578,6 +3727,11 @@
   background: var(--accent);
   color: #fff;
   border-color: var(--accent);
+}
+.industry-footer.footer-hotel .business-mark {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
 }
 
 .footer-grid {
@@ -3884,5 +4038,941 @@
   }
   .detail-hero-media img {
     height: 260px;
+  }
+}
+
+
+/* ============================================================================
+   DISTINCT INTERNAL PAGE & DETAIL PAGE DESIGN SYSTEMS (ALL 6 DEMOS)
+   ============================================================================ */
+
+/* Protect .business-site tables from unscoped globals.css rules */
+.business-site table.detail-table {
+  white-space: normal;
+}
+.business-site table.detail-table td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+.business-site .picker-footer {
+  display: flex;
+}
+
+/* Shared inner hero extras */
+.inner-hero.inner-contact {
+  grid-template-columns: 1fr;
+}
+.inner-hero .alder-inner-meta,
+.inner-hero .supply-inner-meta,
+.inner-hero .clinic-inner-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 22px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.inner-hero .alder-inner-meta {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.inner-hero .alder-inner-meta a:hover,
+.inner-hero .supply-inner-meta a:hover {
+  color: var(--accent);
+}
+.inner-hero .clinic-inner-pills span {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.inner-hero .clinic-inner-pills strong {
+  color: var(--accent);
+}
+.inner-hero .supply-inner-meta a {
+  color: var(--accent-alt);
+  font-weight: 700;
+}
+
+/* ---------- 1. FINANCE (Alder & Rowe) — Sharp Editorial Private Banking ---------- */
+.inner-page-finance .inner-hero {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding-top: clamp(48px, 6vw, 84px);
+}
+.inner-page-finance .inner-hero img {
+  height: 330px;
+  border: 1px solid var(--line);
+}
+.inner-page-finance .inner-statements article {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-left: 0;
+  padding: 20px 0 0;
+}
+.inner-page-finance .team-card {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  padding: 22px 0 0;
+}
+.inner-page-finance .team-avatar {
+  border-radius: 0;
+  background: var(--ink);
+}
+.alder-services-ledger {
+  border-top: 2px solid var(--ink);
+}
+.alder-ledger-head {
+  display: grid;
+  grid-template-columns: 110px 1.05fr 1.6fr 170px 44px;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-code);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.inner-page-finance .alder-service-row {
+  display: grid;
+  grid-template-columns: 110px 1.05fr 1.6fr 170px 44px;
+  gap: 20px;
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s, padding-left 0.2s;
+}
+.inner-page-finance .alder-service-row:hover {
+  background: var(--soft);
+  padding-left: 12px;
+}
+.inner-page-finance .alder-service-row h3 {
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+.inner-page-finance .alder-service-row p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.insights-layout-finance .insight-row {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+.insights-layout-finance .insight-row.featured {
+  grid-template-columns: 1.15fr 0.85fr;
+  border-top: 2px solid var(--ink);
+  padding-top: 32px;
+}
+.insights-layout-finance .insight-row-body {
+  padding: 8px 0 8px 28px;
+}
+.inner-page-finance .contact-form-card {
+  background: var(--surface);
+  border-top: 3px solid var(--ink);
+  box-shadow: none;
+}
+.inner-page-finance .contact-form-card input,
+.inner-page-finance .contact-form-card select,
+.inner-page-finance .contact-form-card textarea {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.detail-finance .detail-hero {
+  background: var(--paper);
+}
+.detail-finance .sidebar-card {
+  box-shadow: none;
+  border-top: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+/* ---------- 2. DENTAL (Willow Creek) — Calm Mint & Rounded Wellness ---------- */
+.inner-page-dental .inner-hero {
+  background: linear-gradient(135deg, #e7f6f3 0%, #f5fbfa 100%);
+  border-bottom: 0;
+}
+.clinic-inner-media {
+  position: relative;
+}
+.clinic-inner-media img {
+  height: 330px !important;
+  border-radius: 28px !important;
+  border: 6px solid #fff !important;
+  box-shadow: 0 22px 48px rgba(13, 59, 70, 0.14);
+}
+.clinic-inner-float {
+  position: absolute;
+  left: -18px;
+  bottom: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 14px 32px rgba(13, 59, 70, 0.12);
+}
+.clinic-inner-float b {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+}
+.clinic-inner-float small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.inner-page-dental .inner-statements article {
+  border-left: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(13, 59, 70, 0.05);
+}
+.inner-page-dental .team-card {
+  border-radius: 26px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(13, 59, 70, 0.06);
+}
+.inner-page-dental .team-avatar {
+  margin: 0 auto 16px;
+  width: 68px;
+  height: 68px;
+  background: linear-gradient(135deg, var(--accent), #0f766e);
+}
+.services-layout-dental .inner-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.services-layout-dental .inner-service-card {
+  grid-template-columns: 1fr;
+  border-radius: 26px;
+  box-shadow: 0 14px 34px rgba(13, 59, 70, 0.07);
+}
+.services-layout-dental .inner-service-img {
+  height: 220px;
+  min-height: 220px;
+}
+.services-layout-dental .inner-service-body {
+  padding: 24px;
+}
+.insights-layout-dental {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.insights-layout-dental .insight-row {
+  grid-template-columns: 1fr;
+  border-radius: 24px;
+  box-shadow: 0 12px 28px rgba(13, 59, 70, 0.06);
+}
+.insights-layout-dental .insight-row-img {
+  height: 210px;
+  min-height: 210px;
+}
+.insights-layout-dental .insight-row-body {
+  padding: 22px;
+}
+.inner-page-dental .contact-card-list > div,
+.inner-page-dental .contact-form-card {
+  border-radius: 24px;
+}
+.inner-page-dental .contact-form-card {
+  border-top: 1px solid var(--line);
+  box-shadow: 0 18px 44px rgba(13, 59, 70, 0.08);
+}
+.detail-dental .detail-hero {
+  background: linear-gradient(135deg, #e7f6f3 0%, #f5fbfa 100%);
+  border-bottom: 0;
+}
+.detail-dental .detail-hero-media img {
+  border: 6px solid #fff;
+  box-shadow: 0 22px 48px rgba(13, 59, 70, 0.14);
+}
+.detail-dental .sidebar-card {
+  border-top: 1px solid var(--line);
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 16px 38px rgba(13, 59, 70, 0.08);
+}
+
+/* ---------- 3. MANUFACTURING (Dark Steel Brutalist Industrial) ---------- */
+.inner-hero.inner-manufacturing {
+  position: relative;
+  background: #10141a;
+  color: #fff;
+  border-bottom: 4px solid var(--accent);
+  overflow: hidden;
+}
+.forge-inner-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(16, 20, 26, 0.96) 0%, rgba(28, 34, 43, 0.92) 100%);
+  pointer-events: none;
+}
+.inner-hero.inner-manufacturing > * {
+  position: relative;
+  z-index: 1;
+}
+.inner-hero.inner-manufacturing img {
+  border-color: #363e4a;
+  height: 300px;
+}
+.inner-page-manufacturing .inner-statements article {
+  background: #161b22;
+  color: #e8edf2;
+  border: 1px solid #2b313a;
+  border-left: 4px solid var(--accent);
+}
+.inner-page-manufacturing .inner-statements h3 {
+  color: #fff;
+}
+.inner-page-manufacturing .inner-statements p {
+  color: #b5bec9;
+}
+.inner-page-manufacturing .team-card {
+  background: var(--surface);
+  border: 1px solid #2b313a;
+  border-top: 4px solid var(--ink);
+}
+.inner-page-manufacturing .team-avatar {
+  border-radius: 0;
+  background: var(--accent);
+  font-family: var(--font-code);
+}
+.services-layout-manufacturing .inner-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.services-layout-manufacturing .inner-service-card {
+  grid-template-columns: 1fr;
+  background: #14181f;
+  color: #eef1f5;
+  border: 1px solid #2b313a;
+}
+.services-layout-manufacturing .inner-service-card h2 a,
+.services-layout-manufacturing .inner-service-card .demo-text-link {
+  color: #fff;
+}
+.services-layout-manufacturing .inner-service-body {
+  padding: 24px;
+}
+.services-layout-manufacturing .inner-service-body small,
+.services-layout-manufacturing .inner-service-body > p:not(.inner-service-tagline) {
+  color: #b4bcc6;
+}
+.services-layout-manufacturing .inner-service-img {
+  height: 210px;
+  min-height: 210px;
+}
+.insights-layout-manufacturing .insight-row {
+  grid-template-columns: 280px 1fr;
+  border: 1px solid #2b313a;
+  border-left: 5px solid var(--accent);
+}
+.inner-page-manufacturing .contact-info-col {
+  background: #12161d;
+  color: #eef1f5;
+  padding: clamp(28px, 3vw, 40px);
+  border-top: 4px solid var(--accent);
+}
+.inner-page-manufacturing .contact-info-col h2 {
+  color: #fff;
+}
+.inner-page-manufacturing .contact-info-col > p {
+  color: #b4bcc6;
+}
+.inner-page-manufacturing .contact-card-list > div {
+  background: #1a2029;
+  border-color: #2f3742;
+}
+.inner-page-manufacturing .contact-card-list a,
+.inner-page-manufacturing .contact-card-list span {
+  color: #fff;
+}
+.detail-manufacturing .detail-hero {
+  background: #10141a;
+  color: #fff;
+  border-bottom: 4px solid var(--accent);
+}
+.detail-manufacturing .detail-hero h1 {
+  color: #fff;
+}
+.detail-manufacturing .detail-summary {
+  color: #c7cfd9;
+}
+.detail-manufacturing .detail-meta-pill {
+  background: #1c222b;
+  border-color: #363e4a;
+  color: #c7cfd9;
+}
+.detail-manufacturing .detail-meta-pill strong {
+  color: #fff;
+}
+.detail-manufacturing .detail-hero .demo-text-link {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.detail-manufacturing .sidebar-card {
+  background: #14181f;
+  color: #eef1f5;
+  border-color: #2b313a;
+  border-top: 4px solid var(--accent);
+}
+.detail-manufacturing .sidebar-card h3,
+.detail-manufacturing .sidebar-phone,
+.detail-manufacturing .sidebar-author,
+.detail-manufacturing .deliverable-list li {
+  color: #fff;
+}
+.detail-manufacturing .sidebar-hours,
+.detail-manufacturing .sidebar-label {
+  color: #aeb7c2;
+}
+.detail-manufacturing .sidebar-divider {
+  border-color: #2f3742;
+}
+
+/* ---------- 4. HARDWARE (Apex Supply) — Utilitarian Cobalt B2B Portal ---------- */
+.inner-hero.inner-hardware {
+  background: linear-gradient(135deg, #e7edf7 0%, #f4f7fc 100%);
+  border-bottom: 2px solid var(--ink);
+}
+.supply-inner-searchbox {
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.supply-inner-searchbox label {
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-alt);
+}
+.supply-inner-searchbox input {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+}
+.supply-inner-searchbox input:focus {
+  border-color: var(--accent-alt);
+}
+.supply-inner-searchbox small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.services-layout-hardware .inner-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.services-layout-hardware .inner-service-card {
+  grid-template-columns: 1fr;
+  border-radius: 6px;
+  border-top: 3px solid var(--accent-alt);
+}
+.services-layout-hardware .inner-service-img {
+  height: 185px;
+  min-height: 185px;
+}
+.services-layout-hardware .inner-service-body {
+  padding: 20px;
+}
+.insights-layout-hardware {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.insights-layout-hardware .insight-row {
+  grid-template-columns: 180px 1fr;
+  border-radius: 6px;
+}
+.insights-layout-hardware .insight-row-img {
+  min-height: 190px;
+}
+.insights-layout-hardware .insight-row-body {
+  padding: 20px;
+}
+.insights-layout-hardware .insight-row-body h2 {
+  font-size: 22px;
+}
+.inner-page-hardware .team-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  border-top: 3px solid var(--accent-alt);
+}
+.inner-page-hardware .team-avatar {
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: var(--accent-alt);
+}
+.inner-page-hardware .contact-card-list > div {
+  border-left: 3px solid var(--accent-alt);
+}
+.detail-hardware .detail-hero {
+  background: #edf2fa;
+  border-bottom: 2px solid var(--ink);
+}
+.detail-hardware .sidebar-card {
+  border-top: 4px solid var(--accent-alt);
+  background: #f8fafd;
+}
+
+/* ---------- 5. FMCG (Field & Foundry) — Organic Botanical Oat & Terracotta ---------- */
+.inner-hero.inner-fmcg {
+  background: var(--hero);
+  grid-template-columns: 0.85fr 1.15fr;
+  border-bottom: 1px solid var(--line);
+}
+.field-inner-arch-wrap {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+  justify-self: center;
+}
+.field-inner-arch {
+  border-radius: 220px 220px 18px 18px;
+  overflow: hidden;
+  border: 6px solid #fffdf8;
+  box-shadow: 0 20px 44px rgba(37, 51, 29, 0.14);
+}
+.field-inner-arch img {
+  height: 360px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.field-inner-seal {
+  position: absolute;
+  right: -12px;
+  bottom: 20px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 3px solid #fffdf8;
+}
+.services-layout-fmcg .inner-service-card {
+  grid-template-columns: 1fr 1fr;
+  border-radius: 24px;
+  background: #fffdf8;
+}
+.services-layout-fmcg .inner-service-card.is-alt .inner-service-img {
+  order: 2;
+}
+.services-layout-fmcg .inner-service-card.is-alt .inner-service-body {
+  order: 1;
+}
+.insights-layout-fmcg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+.insights-layout-fmcg .insight-row {
+  grid-template-columns: 1fr;
+  border-radius: 22px;
+  background: #fffdf8;
+}
+.insights-layout-fmcg .insight-row.featured {
+  grid-column: 1 / -1;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+.insights-layout-fmcg .insight-row-img {
+  min-height: 240px;
+}
+.inner-page-fmcg .inner-statements article {
+  border-left: 0;
+  border-radius: 20px;
+  background: #fffdf8;
+  border-top: 3px solid var(--accent-alt);
+}
+.inner-page-fmcg .team-card {
+  background: #fffdf8;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+}
+.inner-page-fmcg .team-avatar {
+  background: var(--accent-alt);
+}
+.detail-fmcg .detail-hero {
+  background: var(--hero);
+}
+.detail-fmcg .detail-hero-media img {
+  border-radius: 200px 200px 18px 18px;
+  border: 6px solid #fffdf8;
+}
+.detail-fmcg .sidebar-card {
+  background: #fffdf8;
+  border-radius: 22px;
+  border-top: 4px solid var(--accent-alt);
+}
+
+/* ---------- 6. HOTEL (The Mercer House) — Candlelit Luxury Hospitality ---------- */
+.inner-hero.inner-hotel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--paper);
+  padding: clamp(52px, 6.5vw, 88px) var(--gutter) clamp(36px, 5vw, 60px);
+  gap: 16px;
+}
+.inner-hero.inner-hotel h1 {
+  max-width: 780px;
+  font-size: clamp(40px, 5.2vw, 72px);
+  font-style: italic;
+}
+.inner-hero.inner-hotel > p {
+  max-width: 600px;
+}
+.hotel-inner-rule {
+  width: 140px;
+  height: 1px;
+  background: var(--accent);
+  position: relative;
+  margin: 4px auto;
+}
+.hotel-inner-rule span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--accent);
+}
+.hotel-inner-figure {
+  width: 100%;
+  max-width: 1080px;
+  margin: 22px auto 0;
+}
+.hotel-inner-figure img {
+  width: 100%;
+  height: clamp(260px, 38vw, 440px);
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.hotel-inner-figure figcaption {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.services-layout-hotel .inner-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.services-layout-hotel .inner-service-card {
+  grid-template-columns: 1fr;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.services-layout-hotel .inner-service-img {
+  height: 280px;
+  min-height: 280px;
+}
+.services-layout-hotel .inner-service-body {
+  padding: 24px 0 28px;
+  text-align: center;
+  align-items: center;
+}
+.services-layout-hotel .inner-service-actions {
+  justify-content: center;
+}
+.insights-layout-hotel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+.insights-layout-hotel .insight-row {
+  grid-template-columns: 1fr;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.insights-layout-hotel .insight-row.featured {
+  grid-column: 1 / -1;
+  grid-template-columns: 1.2fr 0.8fr;
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+}
+.insights-layout-hotel .insight-row-body {
+  padding: 22px 0;
+}
+.insights-layout-hotel .insight-row.featured .insight-row-body {
+  padding: 22px 0 22px 32px;
+}
+.inner-page-hotel .inner-statements article {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--accent);
+  padding: 20px 0 0;
+}
+.inner-page-hotel .team-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  padding: 26px 12px 0;
+}
+.inner-page-hotel .team-avatar {
+  margin: 0 auto 14px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--accent);
+}
+.detail-hotel .detail-hero {
+  background: var(--paper);
+}
+.detail-hotel .sidebar-card {
+  background: var(--paper);
+  border: 1px solid rgba(192, 152, 92, 0.5);
+  border-top: 2px solid var(--accent);
+  box-shadow: none;
+}
+
+/* ==================== EXTRA RESPONSIVE HARDENING ==================== */
+.table-search-input {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 10px 14px;
+  border-radius: var(--radius-btn);
+  font-size: 13px;
+  min-width: min(100%, 280px);
+}
+.supply-table-section {
+  padding: clamp(40px, 5vw, 68px) var(--gutter);
+}
+.stock-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.stock-pill.ok {
+  background: #ecfdf5;
+  color: #065f46;
+}
+.stock-pill.low {
+  background: #fff7ed;
+  color: #9a3412;
+}
+.table-rfq-link {
+  display: inline-block;
+  padding: 5px 11px;
+  background: var(--accent-alt);
+  color: #fff !important;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.table-rfq-link:hover {
+  background: var(--ink);
+}
+.clear-filter {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: var(--radius-btn);
+  font-size: 12px;
+  font-weight: 600;
+}
+.empty-filter {
+  text-align: center;
+  padding: 28px !important;
+}
+.empty-filter a {
+  color: var(--accent-alt);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 1080px) {
+  .services-layout-dental .inner-service-grid,
+  .services-layout-manufacturing .inner-service-grid,
+  .services-layout-hardware .inner-service-grid,
+  .insights-layout-dental {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .alder-ledger-head {
+    display: none;
+  }
+  .inner-page-finance .alder-service-row {
+    grid-template-columns: 90px 1fr 1.2fr 36px;
+  }
+  .insights-layout-hardware {
+    grid-template-columns: 1fr;
+  }
+  .insights-layout-fmcg .insight-row.featured,
+  .insights-layout-hotel .insight-row.featured,
+  .insights-layout-finance .insight-row.featured {
+    grid-template-columns: 1fr;
+  }
+  .insights-layout-finance .insight-row-body,
+  .insights-layout-hotel .insight-row.featured .insight-row-body {
+    padding: 20px 0 0;
+  }
+  .services-layout-fmcg .inner-service-card {
+    grid-template-columns: 1fr;
+  }
+  .services-layout-fmcg .inner-service-card.is-alt .inner-service-img,
+  .services-layout-fmcg .inner-service-card.is-alt .inner-service-body {
+    order: initial;
+  }
+}
+
+@media (max-width: 780px) {
+  .services-layout-dental .inner-service-grid,
+  .services-layout-manufacturing .inner-service-grid,
+  .services-layout-hardware .inner-service-grid,
+  .services-layout-hotel .inner-service-grid,
+  .insights-layout-dental,
+  .insights-layout-fmcg,
+  .insights-layout-hotel,
+  .insights-layout-hardware .insight-row,
+  .insights-layout-manufacturing .insight-row,
+  .inner-hero.inner-fmcg,
+  .inner-page-finance .alder-service-row {
+    grid-template-columns: 1fr;
+  }
+  .clinic-inner-float {
+    position: static;
+    margin-top: 14px;
+  }
+  .field-inner-seal {
+    right: 12px;
+    bottom: 12px;
+  }
+  .inner-page-hardware .team-card {
+    flex-direction: column;
+  }
+  .footer-utility-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .industry-footer.footer-dental,
+  .industry-footer.footer-fmcg {
+    border-radius: 22px 22px 0 0;
+  }
+  .contact-band {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .article-meta-top {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .detail-table {
+    min-width: 540px;
+  }
+  .supply-header {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .supply-quote {
+    width: fit-content;
+  }
+  .parts-search {
+    width: 100%;
+  }
+  .supply-search-hero {
+    flex-direction: column;
+  }
+  .supply-search-hero button {
+    padding: 12px 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .business-site {
+    --gutter: 16px;
+  }
+  .business-brand-text strong {
+    font-size: 16px;
+  }
+  .demo-switcher {
+    max-width: 100%;
+    width: 100%;
+  }
+  .switcher-wrap {
+    width: 100%;
+  }
+  .alder-actions,
+  .forge-header-links,
+  .header-right {
+    width: 100%;
+  }
+  .alder-header-cta,
+  .forge-project,
+  .clinic-appointment,
+  .hotel-reserve,
+  .supply-quote {
+    width: 100%;
+    justify-content: center;
+  }
+  .contact-card-list {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    gap: 28px;
+  }
+  .footer-base {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .inner-hero img,
+  .clinic-inner-media img,
+  .field-inner-arch img {
+    height: 240px !important;
+  }
+  .alder-carousel,
+  .clinic-carousel,
+  .supply-carousel,
+  .field-carousel {
+    height: 280px;
+    min-height: 260px;
+  }
+  .carousel-caption b {
+    font-size: 15px;
+  }
+  .article-pullquote {
+    font-size: 19px;
+    padding: 18px 20px;
   }
 }

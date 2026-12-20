@@ -8,17 +8,15 @@ import {
   getInsightBySlug,
   getServiceBySlug,
   type Demo,
-  type InsightDetail,
-  type ServiceDetail,
 } from "@/lib/demos";
+import {
+  IndustryInnerPage,
+  IndustryInsightDetail,
+  IndustryServiceDetail,
+  type DemoQuery,
+} from "./DemoInternalPages";
 
-export type DemoQuery = {
-  topic?: string;
-  checkin?: string;
-  checkout?: string;
-  guests?: string;
-  q?: string;
-};
+export type { DemoQuery };
 
 const navPages = [
   ["About", "about"],
@@ -193,11 +191,11 @@ export function DemoSite({
           setSlide={setSlide}
         />
       ) : serviceDetail ? (
-        <ServiceDetailPage key={serviceDetail.slug} demo={demo} industry={industry} service={serviceDetail} />
+        <IndustryServiceDetail key={serviceDetail.slug} demo={demo} industry={industry} service={serviceDetail} />
       ) : insightDetail ? (
-        <InsightDetailPage key={insightDetail.slug} demo={demo} industry={industry} insight={insightDetail} />
+        <IndustryInsightDetail key={insightDetail.slug} demo={demo} industry={industry} insight={insightDetail} />
       ) : (
-        <InnerExperience
+        <IndustryInnerPage
           key={`${industry}-${page}-${query.topic ?? ""}-${query.q ?? ""}`}
           demo={demo}
           industry={industry}
@@ -1273,693 +1271,38 @@ function BookingCard({ industry }: { industry: string }) {
   );
 }
 
-/* =========================== DETAIL PAGE: SERVICE =========================== */
-function ServiceDetailPage({
-  demo: d,
-  industry,
-  service: s,
-}: {
-  demo: Demo;
-  industry: string;
-  service: ServiceDetail;
-}) {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const related = d.services.filter((x) => x.slug !== s.slug);
-
-  return (
-    <div className="detail-page service-detail-page">
-      <div className="detail-breadcrumb">
-        <Link href={`/demo/${industry}`}>Home</Link>
-        <span>/</span>
-        <Link href={`/demo/${industry}/services`}>
-          {navLabelsByIndustry[industry]?.services ?? "Services"}
-        </Link>
-        <span>/</span>
-        <strong>{s.title}</strong>
-      </div>
-
-      <section className="detail-hero">
-        <div className="detail-hero-copy">
-          <div className="detail-code-row">
-            <span className="detail-code">{s.code}</span>
-            <span className="detail-meta-pill">
-              {s.metaLabel}: <strong>{s.metaValue}</strong>
-            </span>
-          </div>
-          <h1>{s.title}</h1>
-          <p className="detail-tagline">{s.tagline}</p>
-          <p className="detail-summary">{s.copy}</p>
-          <div className="detail-hero-actions">
-            <Link
-              className="detail-primary-btn"
-              href={`/demo/${industry}/contact?topic=${encodeURIComponent(s.title)}`}
-            >
-              {d.cta} {arrow}
-            </Link>
-            <Link className="demo-text-link" href={`/demo/${industry}/services`}>
-              &larr; All offerings
-            </Link>
-          </div>
-        </div>
-        <div className="detail-hero-media">
-          <img src={s.image} alt={s.imageAlt} />
-        </div>
-      </section>
-
-      <section className="detail-highlights-strip">
-        {s.highlights.map((h) => (
-          <div className="highlight-cell" key={h.label}>
-            <small>{h.label}</small>
-            <strong>{h.value}</strong>
-            {h.note && <span>{h.note}</span>}
-          </div>
-        ))}
-      </section>
-
-      <section className="detail-body-grid">
-        <div className="detail-main-col">
-          <div className="detail-block">
-            <span className="demo-eyebrow">OVERVIEW</span>
-            <h2>In-depth perspective.</h2>
-            {s.overview.map((p, idx) => (
-              <p key={idx}>{p}</p>
-            ))}
-          </div>
-
-          <div className="detail-block">
-            <span className="demo-eyebrow">SPECIFICATIONS &amp; OPTIONS</span>
-            <h2>{s.catalogTitle}</h2>
-            <div className="detail-table-wrap">
-              <table className="detail-table">
-                <thead>
-                  <tr>
-                    {s.catalogColumns.map((col) => (
-                      <th key={col}>{col}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {s.catalogRows.map((row, ri) => (
-                    <tr key={ri}>
-                      {row.map((cell, ci) => (
-                        <td key={ci} className={ci === 0 ? "primary-cell" : ""}>
-                          {cell}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="detail-block">
-            <span className="demo-eyebrow">HOW IT WORKS</span>
-            <h2>What to expect step by step.</h2>
-            <div className="detail-steps">
-              {s.steps.map((st) => (
-                <article key={st.num}>
-                  <span className="step-num">{st.num}</span>
-                  <div>
-                    <h3>{st.title}</h3>
-                    <p>{st.copy}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="detail-block">
-            <span className="demo-eyebrow">COMMON QUESTIONS</span>
-            <h2>Frequently asked.</h2>
-            <div className="faq-list">
-              {s.faqs.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div className={`faq-item ${isOpen ? "open" : ""}`} key={faq.q}>
-                    <button
-                      type="button"
-                      className="faq-q"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    >
-                      <span>{faq.q}</span>
-                      <b>{isOpen ? "−" : "+"}</b>
-                    </button>
-                    {isOpen && <p className="faq-a">{faq.a}</p>}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        <aside className="detail-sidebar">
-          <div className="sidebar-card">
-            <span className="demo-eyebrow">WHAT&apos;S INCLUDED</span>
-            <h3>Key deliverables</h3>
-            <ul className="deliverable-list">
-              {s.deliverables.map((item) => (
-                <li key={item}>
-                  <span>&#10003;</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="sidebar-divider" />
-            <small className="sidebar-label">SPEAK WITH {d.brand.toUpperCase()}</small>
-            <a className="sidebar-phone" href={`tel:${d.phone.replace(/[^+\d]/g, "")}`}>
-              {d.phone}
-            </a>
-            <small className="sidebar-hours">{d.hours}</small>
-            <Link
-              className="detail-primary-btn full"
-              href={`/demo/${industry}/contact?topic=${encodeURIComponent(s.title)}`}
-            >
-              Inquire about {s.title} {arrow}
-            </Link>
-          </div>
-        </aside>
-      </section>
-
-      <section className="detail-gallery-band">
-        <span className="demo-eyebrow">INSIDE {d.brand.toUpperCase()}</span>
-        <div className="detail-gallery-grid">
-          {d.gallery.map((g) => (
-            <figure key={g.src}>
-              <img src={g.src} alt={g.alt} />
-              <figcaption>{g.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section className="related-section">
-        <div className="section-bar">
-          <div>
-            <span className="demo-eyebrow">EXPLORE FURTHER</span>
-            <h2>Related offerings.</h2>
-          </div>
-          <Link className="demo-text-link" href={`/demo/${industry}/services`}>
-            View all {arrow}
-          </Link>
-        </div>
-        <div className="related-grid">
-          {related.map((r) => (
-            <Link className="related-card" href={`/demo/${industry}/services/${r.slug}`} key={r.slug}>
-              <img src={r.image} alt={r.imageAlt} />
-              <div>
-                <small>{r.code} &middot; {r.metaValue}</small>
-                <h3>{r.title}</h3>
-                <p>{r.tagline}</p>
-                <b>View details {arrow}</b>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </div>
-  );
-}
-
-/* =========================== DETAIL PAGE: INSIGHT =========================== */
-function InsightDetailPage({
-  demo: d,
-  industry,
-  insight: ins,
-}: {
-  demo: Demo;
-  industry: string;
-  insight: InsightDetail;
-}) {
-  const related = d.insights.filter((x) => x.slug !== ins.slug);
-
-  return (
-    <article className="detail-page insight-detail-page">
-      <div className="detail-breadcrumb">
-        <Link href={`/demo/${industry}`}>Home</Link>
-        <span>/</span>
-        <Link href={`/demo/${industry}/insights`}>
-          {navLabelsByIndustry[industry]?.insights ?? "Insights"}
-        </Link>
-        <span>/</span>
-        <strong>{ins.category}</strong>
-      </div>
-
-      <header className="article-hero">
-        <div className="article-meta-top">
-          <span className="editorial-cat inline">{ins.category}</span>
-          <span>
-            {ins.date} &middot; {ins.readTime}
-          </span>
-        </div>
-        <h1>{ins.title}</h1>
-        <p className="article-excerpt">{ins.excerpt}</p>
-        <div className="article-author-bar">
-          <span className="author-avatar">{ins.authorInitials}</span>
-          <div>
-            <strong>{ins.author}</strong>
-            <small>{ins.authorRole} · {d.brand}</small>
-          </div>
-        </div>
-      </header>
-
-      <figure className="article-cover">
-        <img src={ins.image} alt={ins.title} />
-        <figcaption>{ins.imageCaption}</figcaption>
-      </figure>
-
-      <section className="article-layout">
-        <div className="article-body">
-          {ins.sections.map((sec, i) => (
-            <div className="article-section" key={i}>
-              {sec.heading && <h2>{sec.heading}</h2>}
-              {sec.body.map((para, pi) => (
-                <p key={pi}>{para}</p>
-              ))}
-              {sec.bullets && (
-                <ul>
-                  {sec.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-
-          <blockquote className="article-pullquote">&ldquo;{ins.pullQuote}&rdquo;</blockquote>
-
-          <div className="article-back-row">
-            <Link className="demo-text-link" href={`/demo/${industry}/insights`}>
-              &larr; Back to all articles
-            </Link>
-            <Link
-              className="detail-primary-btn"
-              href={`/demo/${industry}/contact?topic=${encodeURIComponent(ins.title)}`}
-            >
-              Discuss this topic {arrow}
-            </Link>
-          </div>
-        </div>
-
-        <aside className="detail-sidebar">
-          <div className="sidebar-card">
-            <span className="demo-eyebrow">KEY TAKEAWAYS</span>
-            <h3>Summary points</h3>
-            <ul className="deliverable-list">
-              {ins.takeaways.map((t) => (
-                <li key={t}>
-                  <span>&bull;</span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div className="sidebar-divider" />
-            <small className="sidebar-label">AUTHOR</small>
-            <strong className="sidebar-author">{ins.author}</strong>
-            <small className="sidebar-hours">{ins.authorRole}</small>
-            <Link className="detail-primary-btn full" href={`/demo/${industry}/contact`}>
-              {d.cta} {arrow}
-            </Link>
-          </div>
-        </aside>
-      </section>
-
-      <section className="related-section">
-        <div className="section-bar">
-          <div>
-            <span className="demo-eyebrow">KEEP READING</span>
-            <h2>More from {d.brand}.</h2>
-          </div>
-          <Link className="demo-text-link" href={`/demo/${industry}/insights`}>
-            All insights {arrow}
-          </Link>
-        </div>
-        <div className="related-grid">
-          {related.map((r) => (
-            <Link className="related-card" href={`/demo/${industry}/insights/${r.slug}`} key={r.slug}>
-              <img src={r.image} alt={r.title} />
-              <div>
-                <small>{r.category} &middot; {r.readTime}</small>
-                <h3>{r.title}</h3>
-                <p>{r.excerpt}</p>
-                <b>Read full article {arrow}</b>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </article>
-  );
-}
-
-/* =========================== INNER PAGES =========================== */
-function InnerExperience({
-  demo: d,
-  industry,
-  page,
-  query,
-}: {
-  demo: Demo;
-  industry: string;
-  page: string;
-  query: DemoQuery;
-}) {
-  const [sent, setSent] = useState(false);
-  const [selectedTopic, setSelectedTopic] = useState(query.topic ?? "");
-  const [filterQ, setFilterQ] = useState(query.q ?? "");
-  const phone = d.phone.replace(/[^+\d]/g, "");
-
-  const initialMessage = [
-    query.checkin || query.checkout
-      ? `Dates: ${query.checkin || "flexible"} to ${query.checkout || "flexible"} (${query.guests || "2 guests"}).`
-      : "",
-    query.q ? `Part / reference inquiry: ${query.q}` : "",
-    query.topic && !d.services.some((s) => s.title === query.topic)
-      ? `Regarding: ${query.topic}`
-      : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  const titles: Record<string, string> = {
-    about: `The people & standards behind ${d.brand}.`,
-    services: `Explore ${navLabelsByIndustry[industry]?.services?.toLowerCase() ?? "our services"}.`,
-    insights: `${navLabelsByIndustry[industry]?.insights ?? "Insights"} & field guides.`,
-    contact: `Start a conversation with ${d.brand}.`,
-  };
-
-  const descriptions: Record<string, string> = {
-    about: d.about[0],
-    services: "Select any offering below to view full specifications, options, process steps, FAQs, and deliverables.",
-    insights: "Practical guides, industry perspectives, and behind-the-scenes notes written by our team.",
-    contact: "Share what you need and our team will respond promptly with clear next steps.",
-  };
-
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSent(true);
-    e.currentTarget.reset();
-  }
-
-  const partsFiltered = useMemo(() => {
-    const items = d.partsSample ?? [];
-    const q = filterQ.trim().toLowerCase();
-    if (!q) return items;
-    return items.filter(
-      (p) =>
-        p.sku.toLowerCase().includes(q) ||
-        p.name.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        p.spec.toLowerCase().includes(q)
-    );
-  }, [d.partsSample, filterQ]);
-
-  return (
-    <>
-      <section className={`inner-hero inner-${industry}`}>
-        <div className="inner-hero-copy">
-          <span className="demo-eyebrow">{d.eyebrow}</span>
-          <h1>{titles[page]}</h1>
-          <p>{descriptions[page]}</p>
-        </div>
-        {page !== "contact" && (
-          <img
-            src={d.gallery[page === "services" ? 1 : page === "insights" ? 2 : 0].src}
-            alt={d.gallery[page === "services" ? 1 : page === "insights" ? 2 : 0].alt}
-          />
-        )}
-      </section>
-
-      {page === "about" && (
-        <>
-          <section className="inner-about">
-            <div className="inner-about-copy">
-              <span className="demo-eyebrow">WHAT GUIDES US</span>
-              <h2>
-                Thoughtful by nature.
-                <br />
-                <em>Committed by choice.</em>
-              </h2>
-              <p>{d.about[0]}</p>
-              <p>{d.about[1]}</p>
-            </div>
-            <div className="inner-statements">
-              {d.values.map(([num, heading, body]) => (
-                <article key={num}>
-                  <span>{num}</span>
-                  <h3>{heading}</h3>
-                  <p>{body}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <StatRibbon demo={d} label={`${d.brand} · ${d.established}`} />
-
-          <section className="team-section">
-            <div className="section-bar">
-              <div>
-                <span className="demo-eyebrow">LEADERSHIP &amp; SPECIALISTS</span>
-                <h2>Meet the team.</h2>
-              </div>
-              <Link className="demo-text-link" href={`/demo/${industry}/contact`}>
-                Get in touch {arrow}
-              </Link>
-            </div>
-            <div className="team-grid">
-              {d.team.map((m) => (
-                <article className="team-card" key={m.name}>
-                  <span className="team-avatar">{m.initials}</span>
-                  <h3>{m.name}</h3>
-                  <div className="team-role">{m.role}</div>
-                  <small className="team-spec">{m.specialty}</small>
-                  <p>{m.bio}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <QuoteBlock demo={d} dark={industry === "finance" || industry === "manufacturing" || industry === "hotel"} />
-          <ContactBand demo={d} industry={industry} />
-        </>
-      )}
-
-      {page === "services" && (
-        <>
-          <section className="inner-services">
-            <div className="inner-service-grid">
-              {d.services.map((s) => (
-                <article className="inner-service-card" key={s.slug}>
-                  <Link href={`/demo/${industry}/services/${s.slug}`} className="inner-service-img">
-                    <img src={s.image} alt={s.imageAlt} />
-                    <span className="detail-code">{s.code}</span>
-                  </Link>
-                  <div className="inner-service-body">
-                    <small>{s.metaLabel}: <strong>{s.metaValue}</strong></small>
-                    <h2>
-                      <Link href={`/demo/${industry}/services/${s.slug}`}>{s.title}</Link>
-                    </h2>
-                    <p className="inner-service-tagline">{s.tagline}</p>
-                    <p>{s.copy}</p>
-                    <div className="inner-service-actions">
-                      <Link className="detail-primary-btn" href={`/demo/${industry}/services/${s.slug}`}>
-                        View full details {arrow}
-                      </Link>
-                      <Link
-                        className="demo-text-link"
-                        href={`/demo/${industry}/contact?topic=${encodeURIComponent(s.title)}`}
-                      >
-                        Inquire
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          {industry === "hardware" && d.partsSample && (
-            <section className="supply-table-section">
-              <div className="section-bar">
-                <div>
-                  <span className="demo-eyebrow">SEARCHABLE SKU DIRECTORY</span>
-                  <h2>Quick-reference stocked parts.</h2>
-                </div>
-                <input
-                  className="table-search-input"
-                  placeholder="Filter by SKU, material, or name..."
-                  value={filterQ}
-                  onChange={(e) => setFilterQ(e.target.value)}
-                />
-              </div>
-              <div className="detail-table-wrap">
-                <table className="detail-table">
-                  <thead>
-                    <tr>
-                      <th>SKU</th>
-                      <th>Name</th>
-                      <th>Category</th>
-                      <th>Spec</th>
-                      <th>Stock</th>
-                      <th>Price</th>
-                      <th />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {partsFiltered.map((p) => (
-                      <tr key={p.sku}>
-                        <td className="mono-cell">{p.sku}</td>
-                        <td><strong>{p.name}</strong></td>
-                        <td>{p.category}</td>
-                        <td>{p.spec}</td>
-                        <td>
-                          <span className={p.stock.includes("Low") ? "stock-pill low" : "stock-pill ok"}>
-                            {p.stock}
-                          </span>
-                        </td>
-                        <td className="mono-cell">{p.price}</td>
-                        <td>
-                          <Link
-                            className="table-rfq-link"
-                            href={`/demo/${industry}/contact?q=${encodeURIComponent(p.sku + " — " + p.name)}`}
-                          >
-                            Quote
-                          </Link>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
-
-          <ContactBand demo={d} industry={industry} />
-        </>
-      )}
-
-      {page === "insights" && (
-        <>
-          <section className="inner-insights-list">
-            {d.insights.map((ins, i) => (
-              <article className={`insight-row ${i === 0 ? "featured" : ""}`} key={ins.slug}>
-                <Link href={`/demo/${industry}/insights/${ins.slug}`} className="insight-row-img">
-                  <img src={ins.image} alt={ins.title} />
-                  <span className="editorial-cat">{ins.category}</span>
-                </Link>
-                <div className="insight-row-body">
-                  <small>
-                    {ins.date} &middot; {ins.readTime} &middot; By {ins.author}
-                  </small>
-                  <h2>
-                    <Link href={`/demo/${industry}/insights/${ins.slug}`}>{ins.title}</Link>
-                  </h2>
-                  <p>{ins.excerpt}</p>
-                  <div className="insight-row-actions">
-                    <Link className="detail-primary-btn" href={`/demo/${industry}/insights/${ins.slug}`}>
-                      Read full article {arrow}
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </section>
-          <ContactBand demo={d} industry={industry} />
-        </>
-      )}
-
-      {page === "contact" && (
-        <section className="inner-contact">
-          <div className="contact-info-col">
-            <span className="demo-eyebrow">DIRECT CHANNELS</span>
-            <h2>
-              We&apos;re ready when
-              <br />
-              <em>you are.</em>
-            </h2>
-            <p>{d.summary}</p>
-            <div className="contact-card-list">
-              <div>
-                <small>PHONE</small>
-                <a href={`tel:${phone}`}>{d.phone}</a>
-              </div>
-              <div>
-                <small>EMAIL</small>
-                <a href={`mailto:${d.email}`}>{d.email}</a>
-              </div>
-              <div>
-                <small>LOCATION</small>
-                <span>{d.location}</span>
-              </div>
-              <div>
-                <small>HOURS</small>
-                <span>{d.hours}</span>
-              </div>
-            </div>
-          </div>
-
-          <form className="contact-form-card" onSubmit={submit}>
-            <h3>Send a message</h3>
-            <p>We typically reply within one business day.</p>
-            <div className="form-pair">
-              <label>
-                Full name
-                <input required placeholder="Your name" />
-              </label>
-              <label>
-                Email address
-                <input required type="email" placeholder="you@company.com" />
-              </label>
-            </div>
-            <label>
-              Phone (optional)
-              <input type="tel" placeholder="+1 (555) 000-0000" />
-            </label>
-            <label>
-              Area of interest
-              <select
-                value={selectedTopic}
-                onChange={(e) => setSelectedTopic(e.target.value)}
-              >
-                <option value="">Select an offering</option>
-                {d.services.map((s) => (
-                  <option key={s.slug} value={s.title}>
-                    {s.title}
-                  </option>
-                ))}
-                <option value="General inquiry">General inquiry</option>
-              </select>
-            </label>
-            <label>
-              Message
-              <textarea
-                rows={5}
-                required
-                defaultValue={initialMessage}
-                placeholder="Tell us a bit about your timeline, goals, or questions..."
-              />
-            </label>
-            <button type="submit" className="detail-primary-btn">
-              {d.cta} {arrow}
-            </button>
-            {sent && (
-              <div className="sent-banner" role="status">
-                <strong>Thank you!</strong> Your inquiry for {d.brand} has been recorded in this demo.
-              </div>
-            )}
-          </form>
-        </section>
-      )}
-    </>
-  );
-}
 
 /* =========================== FOOTER =========================== */
 function SiteFooter({ demo: d, industry }: { demo: Demo; industry: string }) {
   const labels = navLabelsByIndustry[industry] ?? {};
+  const telHref = `tel:${d.phone.replace(/[^+\d]/g, "")}`;
+
   return (
     <footer className={`industry-footer footer-${industry}`}>
+      {(industry === "hardware" || industry === "manufacturing") && (
+        <div className="footer-utility-bar">
+          {industry === "hardware" ? (
+            <>
+              <span><strong>24/7 Line-Down Desk</strong> &middot; Same-day dispatch cutoff 4 pm CST</span>
+              <a href={telHref} className="footer-utility-cta">Call {d.phone} {arrow}</a>
+            </>
+          ) : (
+            <>
+              <span><b>ISO 9001:2015 CERTIFIED</b> &middot; ±0.0005&quot; 5-AXIS CNC &middot; CLEVELAND, OH</span>
+              <Link href={`/demo/${industry}/contact`} className="footer-utility-cta">Submit RFQ {arrow}</Link>
+            </>
+          )}
+        </div>
+      )}
+
+      {industry === "hotel" && (
+        <div className="footer-hotel-crest">
+          <span className="footer-hotel-rule" aria-hidden="true" />
+          <div className="footer-hotel-monogram">{d.monogram}</div>
+          <span className="footer-hotel-rule" aria-hidden="true" />
+        </div>
+      )}
+
       <div className="footer-grid">
         <div className="footer-brand-col">
           <Link href={`/demo/${industry}`} className="business-brand">
@@ -1984,7 +1327,7 @@ function SiteFooter({ demo: d, industry }: { demo: Demo; industry: string }) {
         </div>
 
         <div className="footer-col">
-          <span>DETAIL PAGES</span>
+          <span>{industry === "hardware" ? "CATALOG" : industry === "dental" ? "TREATMENTS" : industry === "fmcg" ? "OUR RANGE" : "DETAIL PAGES"}</span>
           {d.services.map((s) => (
             <Link href={`/demo/${industry}/services/${s.slug}`} key={s.slug}>
               {s.title}
@@ -1992,12 +1335,17 @@ function SiteFooter({ demo: d, industry }: { demo: Demo; industry: string }) {
           ))}
         </div>
 
-        <div className="footer-col">
+        <div className="footer-col footer-contact-col">
           <span>CONTACT</span>
-          <a href={`tel:${d.phone.replace(/[^+\d]/g, "")}`}>{d.phone}</a>
+          <a href={telHref}>{d.phone}</a>
           <a href={`mailto:${d.email}`}>{d.email}</a>
           <small>{d.location}</small>
           <small>{d.hours}</small>
+          {industry === "dental" && (
+            <Link href={`/demo/${industry}/contact`} className="footer-dental-cta">
+              Book appointment +
+            </Link>
+          )}
         </div>
       </div>
 

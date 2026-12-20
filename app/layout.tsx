@@ -15,6 +15,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import "./demo.css";
+import "./demo-internal.css";
 
 import { ScrollEffects } from "./components/ScrollEffects";
 
