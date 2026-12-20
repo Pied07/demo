@@ -1004,29 +1004,342 @@
 }
 
 @media (max-width: 780px) {
-  .fin-masthead-cols, .fin-stat-wall, .fin-principle-row, .fin-roster-row, .fin-ledger-row,
+  .fin-masthead-cols, .fin-principle-row, .fin-roster-row, .fin-ledger-row,
   .fin-lead-story, .fin-archive-row, .fin-contact-grid,
-  .den-trust-bubbles, .den-team-grid, .den-cards-grid, .den-comfort-grid, .den-contact-grid, .den-detail-hero, .xfaq-card,
-  .mfg-metrics-bar, .mfg-matrix-grid, .mfg-team-grid, .mfg-cap-grid, .mfg-brief-row, .mfg-rfq-grid, .mfg-detail-hero, .mfg-doc-meta,
-  .hw-hubs-grid, .hw-team-list, .hw-catalog-head, .hw-cat-grid, .hw-playbook-card, .hw-contact-grid, .hw-kpi-box, .hw-checklist-box ul,
+  .den-team-grid, .den-cards-grid, .den-comfort-grid, .den-contact-grid, .den-detail-hero, .xfaq-card,
+  .mfg-matrix-grid, .mfg-team-grid, .mfg-cap-grid, .mfg-brief-row, .mfg-rfq-grid, .mfg-detail-hero, .mfg-doc-meta,
+  .hw-hubs-grid, .hw-team-list, .hw-catalog-head, .hw-cat-grid, .hw-playbook-card, .hw-contact-grid, .hw-checklist-box ul,
   .fmcg-arch-hero, .fmcg-olive-band, .fmcg-grower-grid, .fmcg-spread, .fmcg-lead-card, .fmcg-story-grid, .fmcg-contact-wrap,
   .hot-roman-grid, .hot-hosts-grid, .hot-folio-grid, .hot-essays, .hot-essay.featured, .hot-concierge-strip,
   .xform-pair, .xrelated-card {
     grid-template-columns: 1fr;
   }
+
+  /* Keep counters & KPI walls horizontal (3-up) on mobile */
+  .fin-stat-wall,
+  .den-trust-bubbles,
+  .mfg-metrics-bar,
+  .hw-kpi-box {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .fin-stat-wall {
+    padding: 28px var(--gutter);
+    text-align: center;
+  }
+  .fin-stat-wall strong {
+    font-size: clamp(22px, 6.2vw, 34px);
+  }
+  .fin-stat-wall b {
+    font-size: 11px;
+    margin: 6px 0 2px;
+  }
+  .fin-stat-wall small {
+    font-size: 10px;
+  }
+  .den-trust-bubbles {
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .den-trust-bubbles > div {
+    padding: 14px 8px;
+    border-radius: 18px;
+  }
+  .den-trust-bubbles strong {
+    font-size: clamp(16px, 4.8vw, 22px);
+  }
+  .den-trust-bubbles span {
+    font-size: 11px;
+  }
+  .den-trust-bubbles small {
+    font-size: 9.5px;
+    display: block;
+    line-height: 1.25;
+  }
+  .mfg-metrics-bar {
+    gap: 0;
+  }
+  .mfg-metrics-bar > div {
+    padding: 18px 10px;
+    border-right: 1px solid #2b313a;
+    border-bottom: 0;
+    text-align: center;
+  }
+  .mfg-metrics-bar > div:last-child {
+    border-right: 0;
+  }
+  .mfg-metrics-bar strong {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+  .mfg-metrics-bar span {
+    font-size: 10px;
+  }
+  .mfg-metrics-bar small {
+    font-size: 9.5px;
+  }
+  .hw-kpi-box {
+    width: 100%;
+    gap: 8px;
+  }
+  .hw-kpi-box > div {
+    min-width: 0;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .hw-kpi-box strong {
+    font-size: clamp(15px, 4.4vw, 20px);
+  }
+  .hw-kpi-box small {
+    font-size: 10px;
+    display: block;
+    line-height: 1.25;
+  }
+
   .fmcg-spread.flip .fmcg-spread-img, .fmcg-spread.flip .fmcg-spread-body { order: initial; }
   .fin-archive-author, .mfg-brief-open { text-align: left; }
   .mfg-big-stamp { display: none; }
-  .mfg-metrics-bar > div { border-right: 0; border-bottom: 1px solid #2b313a; }
   .hw-steps-bar { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 520px) {
   .fin-detail-matrix, .fin-process-row, .den-hl-pills, .den-steps-grid, .fmcg-badges-strip, .hot-meta-strip, .hw-hl-bar {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
-  .fin-detail-matrix > div, .hot-meta-strip > div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .fin-detail-matrix {
+    gap: 0;
+  }
+  .hot-meta-strip {
+    gap: 0;
+  }
+  .fin-detail-matrix > div:nth-child(2n),
+  .hot-meta-strip > div:nth-child(2n) {
+    border-right: 0;
+  }
+  .fin-detail-matrix > div:nth-child(-n + 2),
+  .hot-meta-strip > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .fin-stat-wall small,
+  .den-trust-bubbles small,
+  .mfg-metrics-bar small {
+    display: none;
+  }
   .den-author-pill { border-radius: 22px; }
   .fmcg-arch-wrap img { height: 280px; }
   .den-detail-photo img, .mfg-detail-hero img { height: 240px; }
+}
+
+/* ============================================================================
+   MOBILE CLIPPING & OVERFLOW PROTECTION (SERVICES & INSIGHTS DETAIL PAGES)
+   Ensures zero horizontal clipping down to 320px-390px viewports.
+   ============================================================================ */
+.xp *,
+.xd *,
+.xa * {
+  box-sizing: border-box;
+}
+
+/* Prevent CSS Grid children from expanding wider than the viewport */
+.fin-detail-body > *,
+.fin-article-layout > *,
+.mfg-detail-layout > *,
+.hw-detail-grid > *,
+.hw-article-grid > *,
+.fmcg-detail-body > *,
+.hot-detail-body > *,
+.fin-contact-grid > *,
+.den-contact-grid > *,
+.mfg-rfq-grid > *,
+.hw-contact-grid > *,
+.fmcg-contact-wrap > *,
+.xrelated-card > *,
+.hw-playbook-card > *,
+.fmcg-spread > *,
+.fmcg-lead-card > *,
+.hot-essay.featured > *,
+.fin-lead-story > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Safe wrapping for long headings, codes, emails & URLs */
+.xp h1, .xp h2, .xp h3,
+.xd h1, .xd h2, .xd h3,
+.xa h1, .xa h2, .xa h3,
+.xp p, .xd p, .xa p,
+.xp a, .xd a, .xa a,
+.detail-breadcrumb {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Keep wide spec tables cleanly scrollable inside their card */
+.xp .detail-table-wrap,
+.xd .detail-table-wrap,
+.xa .detail-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fin-masthead-meta,
+.mfg-brief-meta,
+.hw-pb-meta,
+.hot-article-foot,
+.den-service-foot {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 780px) {
+  .xd .detail-breadcrumb,
+  .xa .detail-breadcrumb {
+    padding: 12px var(--gutter);
+    font-size: 11.5px;
+    gap: 6px;
+  }
+
+  .xp .xrelated-card img,
+  .xd .xrelated-card img,
+  .xa .xrelated-card img {
+    height: 190px;
+    min-height: 190px;
+    width: 100%;
+  }
+
+  .hw-playbook-card img {
+    height: 190px;
+    min-height: 190px;
+    width: 100%;
+  }
+
+  .hot-detail-hero {
+    min-height: 320px;
+  }
+
+  .hot-detail-overlay h1 {
+    font-size: clamp(32px, 9vw, 48px);
+  }
+
+  .mfg-dark-hero h1,
+  .mfg-detail-hero h1,
+  .mfg-doc-hero h1,
+  .mfg-rfq-side h1 {
+    font-size: clamp(30px, 9vw, 46px);
+    line-height: 1.02;
+  }
+
+  .fin-masthead h1,
+  .fin-dark-masthead h1,
+  .fin-article-main h1,
+  .den-detail-hero h1,
+  .den-article-top h1,
+  .hw-detail-head h1,
+  .hw-article-head h1,
+  .fmcg-arch-hero h1,
+  .fmcg-center-hero h1,
+  .hot-masthead h1 {
+    font-size: clamp(28px, 8vw, 44px);
+    line-height: 1.08;
+  }
+
+  .fin-detail-banner img,
+  .fin-article-img,
+  .den-article-cover img,
+  .mfg-article-img,
+  .hw-article-prose img,
+  .fmcg-article-cover img,
+  .hot-wide-plate img {
+    height: 220px;
+  }
+
+  .fin-detail-body,
+  .fin-article-layout,
+  .mfg-detail-layout,
+  .hw-detail-grid,
+  .hw-article-grid,
+  .fmcg-detail-body,
+  .hot-detail-body {
+    padding: 28px var(--gutter) 44px;
+    gap: 24px;
+  }
+
+  .den-author-pill {
+    border-radius: 20px;
+    padding: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .den-author-pill .xbtn-pill {
+    width: 100%;
+  }
+
+  .fin-masthead-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .mfg-doc-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hw-aside-card,
+  .hw-order-box,
+  .mfg-spec-sidebar,
+  .fmcg-side-card,
+  .hot-concierge-box,
+  .fin-deliv-box,
+  .fin-article-rail {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px;
+  }
+
+  .fin-pullquote,
+  .den-pullquote,
+  .mfg-pullquote,
+  .hw-pullquote,
+  .fmcg-pullquote,
+  .hot-pullquote {
+    font-size: 19px;
+    padding: 16px 18px;
+    margin: 22px 0;
+  }
+
+  .fin-dropcap::first-letter {
+    font-size: 42px;
+    padding-right: 8px;
+  }
+
+  .detail-table th,
+  .detail-table td {
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mfg-doc-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .hw-checklist-box {
+    margin: 20px var(--gutter) 0;
+    padding: 16px 18px;
+  }
+
+  .hw-aside-links a {
+    font-size: 12.5px;
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .fin-detail-matrix > div,
+  .mfg-metrics-bar > div,
+  .hot-meta-strip > div {
+    padding: 16px var(--gutter);
+  }
 }

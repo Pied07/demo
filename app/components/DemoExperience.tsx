@@ -2,9 +2,10 @@
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   demoList,
+  demos,
   getInsightBySlug,
   getServiceBySlug,
   type Demo,
@@ -153,10 +154,10 @@ export function DemoPicker() {
 }
 
 export function DemoSite({
-  demo,
-  industry,
-  page,
-  slug,
+  demo: initialDemo,
+  industry: initialIndustry,
+  page: initialPage,
+  slug: initialSlug,
   query = {},
 }: {
   demo: Demo;
@@ -165,7 +166,31 @@ export function DemoSite({
   slug?: string;
   query?: DemoQuery;
 }) {
+  const pathname = usePathname();
   const [slide, setSlide] = useState(0);
+
+  // Resolve the active demo/page/slug straight from the live pathname so soft
+  // navigations under Next.js partialPrefetching never flash a stale home view.
+  let industry = initialIndustry;
+  let page = initialPage;
+  let slug = initialSlug;
+  if (pathname && pathname.startsWith("/demo/")) {
+    const parts = pathname.slice("/demo/".length).split("/").filter(Boolean);
+    const pIndustry = parts[0];
+    if (pIndustry && demos[pIndustry]) {
+      industry = pIndustry;
+      const pSection = parts[1] ?? "home";
+      page = ["home", "about", "services", "insights", "contact"].includes(pSection)
+        ? pSection
+        : initialPage;
+      slug = parts[2];
+    }
+  }
+  const demo = demos[industry] ?? initialDemo;
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [industry, page, slug]);
 
   useEffect(() => {
     if (page !== "home") return;
@@ -191,9 +216,9 @@ export function DemoSite({
           setSlide={setSlide}
         />
       ) : serviceDetail ? (
-        <IndustryServiceDetail key={serviceDetail.slug} demo={demo} industry={industry} service={serviceDetail} />
+        <IndustryServiceDetail key={`${industry}-${serviceDetail.slug}`} demo={demo} industry={industry} service={serviceDetail} />
       ) : insightDetail ? (
-        <IndustryInsightDetail key={insightDetail.slug} demo={demo} industry={industry} insight={insightDetail} />
+        <IndustryInsightDetail key={`${industry}-${insightDetail.slug}`} demo={demo} industry={industry} insight={insightDetail} />
       ) : (
         <IndustryInnerPage
           key={`${industry}-${page}-${query.topic ?? ""}-${query.q ?? ""}`}

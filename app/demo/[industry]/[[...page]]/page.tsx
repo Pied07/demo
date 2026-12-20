@@ -94,7 +94,7 @@ async function ResolvedDemoPage({ params, searchParams }: DemoRouteProps) {
 
   return (
     <DemoSite
-      key={industry}
+      key={`${industry}-${currentPage}-${detailSlug ?? ""}`}
       demo={demo}
       industry={industry}
       page={currentPage}
