@@ -16,6 +16,8 @@ import {
   IndustryServiceDetail,
   type DemoQuery,
 } from "./DemoInternalPages";
+import { SoftwaresButton } from "./SoftwareModal";
+import type { DemoCmsOverride } from "@/lib/cms-store";
 
 export type { DemoQuery };
 
@@ -64,10 +66,14 @@ export function DemoPicker() {
             Studio <em>Showcase</em>
           </span>
         </Link>
-        <div className="picker-nav-right">
+        <div className="picker-nav-right" style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
           <span className="picker-label">
             INDUSTRY SHOWCASE <i /> 06 BESPOKE CONCEPTS
           </span>
+          <Link href="/admin" style={{ fontSize: "12px", fontWeight: 600, opacity: 0.78 }}>
+            Admin CMS
+          </Link>
+          <SoftwaresButton label="Softwares" />
         </div>
       </header>
 
@@ -186,7 +192,32 @@ export function DemoSite({
       slug = parts[2];
     }
   }
-  const demo = demos[industry] ?? initialDemo;
+  const baseDemo = demos[industry] ?? initialDemo;
+  const [cmsOverride, setCmsOverride] = useState<DemoCmsOverride | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    setCmsOverride(null);
+    fetch(`/api/cms?demo=${encodeURIComponent(industry)}`)
+      .then((r) => r.json())
+      .then((res: { data?: DemoCmsOverride | null }) => {
+        if (active && res.data) setCmsOverride(res.data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [industry]);
+
+  const demo: Demo = cmsOverride
+    ? {
+        ...baseDemo,
+        ...cmsOverride,
+        about: cmsOverride.about ?? baseDemo.about,
+        stats: cmsOverride.stats ?? baseDemo.stats,
+        palette: { ...baseDemo.palette, ...(cmsOverride.palette ?? {}) },
+      }
+    : baseDemo;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -237,21 +268,24 @@ export function DemoSite({
 function DemoSwitcher({ industry }: { industry: string }) {
   const router = useRouter();
   return (
-    <label className="switcher-wrap">
-      <span className="sr-only">Switch industry demo</span>
-      <select
-        className="demo-switcher"
-        aria-label="Choose another demo"
-        value={industry}
-        onChange={(e) => router.push(`/demo/${e.target.value}`)}
-      >
-        {demoList.map((x) => (
-          <option key={x.id} value={x.id}>
-            {x.brand} ({x.id === "fmcg" ? "FMCG" : x.id[0].toUpperCase() + x.id.slice(1)})
-          </option>
-        ))}
-      </select>
-    </label>
+    <div style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+      <label className="switcher-wrap">
+        <span className="sr-only">Switch industry demo</span>
+        <select
+          className="demo-switcher"
+          aria-label="Choose another demo"
+          value={industry}
+          onChange={(e) => router.push(`/demo/${e.target.value}`)}
+        >
+          {demoList.map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.brand} ({x.id === "fmcg" ? "FMCG" : x.id[0].toUpperCase() + x.id.slice(1)})
+            </option>
+          ))}
+        </select>
+      </label>
+      <SoftwaresButton label="Softwares" />
+    </div>
   );
 }
 

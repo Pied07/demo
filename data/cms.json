@@ -1,0 +1,49 @@
+{
+  "finance": {
+    "brand": "Alder & Rowe",
+    "short": "Wealth & Private Advisory",
+    "styleLabel": "Editorial Navy & Brass",
+    "eyebrow": "INDEPENDENT WEALTH & ADVISORY",
+    "headline": "A clearer view of your",
+    "accentWord": "wealth.",
+    "summary": "Fiduciary advice for founders, executives, and multigenerational families. Independent perspective, disciplined stewardship, and a plan built to endure.",
+    "cta": "Plan a conversation",
+    "secondaryCta": "Our approach",
+    "location": "One Beacon Street, Boston · Midtown NYC",
+    "hours": "Mon–Fri · 8:00 am – 6:00 pm EST",
+    "phone": "+1 (212) 555-0184",
+    "email": "hello@alderrowe.example",
+    "established": "Est. 1998",
+    "quote": "The best financial plan is one you can understand, trust, and use to make the next decision with quiet confidence.",
+    "quoteBy": "Mara Alder · Managing Partner, Alder & Rowe",
+    "about": [
+      "We are an independent advisory firm built around one simple idea: sound advice starts with listening. Our partners bring deep experience across public markets, tax-aware planning, and the defining decisions that shape a family’s future.",
+      "Founded in 1998, Alder & Rowe advises business owners, executives, and multigenerational families who prefer measured judgment, direct partner relationships, and clarity that endures well beyond a quarterly statement."
+    ],
+    "stats": [
+      [
+        "$2.4B",
+        "Assets advised",
+        "Fee-only fiduciary mandate"
+      ],
+      [
+        "24 yrs",
+        "Partner experience",
+        "Cross-cycle leadership"
+      ],
+      [
+        "94%",
+        "Client retention",
+        "Over trailing 10 years"
+      ]
+    ],
+    "palette": {
+      "accent": "#a88446",
+      "accentAlt": "#1e3a5f",
+      "ink": "#0f1f33",
+      "paper": "#f6f4ef",
+      "hero": "#eae5da"
+    },
+    "updatedAt": "2026-12-29T14:52:52.681Z"
+  }
+}
