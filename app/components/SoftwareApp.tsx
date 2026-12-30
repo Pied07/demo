@@ -9,6 +9,7 @@ import { SoftwareModal, SoftwaresButton } from "./SoftwareModal";
 import { IndustryBrief, IndustryWidget } from "./IndustryWidget";
 import { softwareProfiles } from "@/lib/software-profiles";
 import { SoftwareTool, SOFTWARE_TOOL_LABELS } from "./SoftwareTools";
+import { MlmNetworkTree } from "./MlmNetworkTree";
 import "./SoftwareApp.css";
 
 type TabId = "overview" | "analytics" | "settings" | string;
@@ -84,6 +85,7 @@ export function SoftwareApp({ config }: { config: SoftwareConfig }) {
   const [statusFilter, setStatusFilter] = useState("All");
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+  const [mlmViewMode, setMlmViewMode] = useState<"tree" | "table">("tree");
 
   // Modals for CRUD
   const [editing, setEditing] = useState<{ moduleId: string; row: RowItem | null } | null>(null);
@@ -183,6 +185,35 @@ export function SoftwareApp({ config }: { config: SoftwareConfig }) {
     const updatedRows = (moduleData[modId] ?? []).filter((r) => r.id !== rowId);
     persist({ ...moduleData, [modId]: updatedRows });
     showToast("Record deleted");
+  }
+
+  function handleReleaseMlmPayout(row: RowItem) {
+    const amt = Number(row.amount ?? 0);
+    const updatedPayouts = (moduleData.payouts ?? []).map((p) =>
+      p.id === row.id ? { ...p, status: "Paid" } : p
+    );
+    const targetMember = String(row.member ?? "").trim().toLowerCase();
+    const targetId = String(row.memberId ?? "").trim().toUpperCase();
+    const updatedWallets = (moduleData.wallets ?? []).map((w) => {
+      const matches =
+        (targetId && String(w.memberId ?? "").trim().toUpperCase() === targetId) ||
+        String(w.member ?? "").trim().toLowerCase() === targetMember;
+      if (!matches) return w;
+      const nextPending = Math.max(0, Number(w.pending ?? 0) - amt);
+      const nextWithdrawn = Number(w.withdrawn ?? 0) + amt;
+      return { ...w, pending: nextPending, withdrawn: nextWithdrawn };
+    });
+    persist({ ...moduleData, payouts: updatedPayouts, wallets: updatedWallets });
+    showToast(`Payout ${String(row.batch ?? "")} marked as Paid`);
+  }
+
+  function handleToggleMlmWallet(row: RowItem) {
+    const nextStatus = String(row.status) === "Verified" ? "Locked" : "Verified";
+    const updatedWallets = (moduleData.wallets ?? []).map((w) =>
+      w.id === row.id ? { ...w, status: nextStatus } : w
+    );
+    persist({ ...moduleData, wallets: updatedWallets });
+    showToast(`Wallet for ${String(row.member ?? "member")} set to ${nextStatus}`);
   }
 
   function addExternalRecord(modId: string, raw: Record<string, string | number>) {
@@ -499,8 +530,38 @@ export function SoftwareApp({ config }: { config: SoftwareConfig }) {
                 ))}
               </section>
 
-              {softwareProfiles[config.slug] && (
-                <IndustryWidget profile={softwareProfiles[config.slug]} />
+              {config.slug === "mlm" ? (
+                <section className="sw-panel" style={{ marginBottom: 18 }}>
+                  <div className="sw-panel-head">
+                    <div>
+                      <h2>Binary Network Genealogy Tree</h2>
+                      <p>All distributors mapped across Left &amp; Right legs with live Group BV</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="sw-btn"
+                      onClick={() => {
+                        setMlmViewMode("tree");
+                        switchTab("members");
+                      }}
+                    >
+                      Open Full Tree →
+                    </button>
+                  </div>
+                  <MlmNetworkTree
+                    rows={moduleData.members ?? []}
+                    currency={currency}
+                    compact
+                    onSelectMember={(row) => {
+                      const mod = config.modules.find((m) => m.id === "members");
+                      if (mod) setViewing({ module: mod, row });
+                    }}
+                  />
+                </section>
+              ) : (
+                softwareProfiles[config.slug] && (
+                  <IndustryWidget profile={softwareProfiles[config.slug]} />
+                )
               )}
 
               <SoftwareTool
@@ -681,8 +742,28 @@ export function SoftwareApp({ config }: { config: SoftwareConfig }) {
                 onAddRecord={addExternalRecord}
                 onNotify={showToast}
               />
-              {softwareProfiles[config.slug] && (
-                <IndustryWidget profile={softwareProfiles[config.slug]} />
+              {config.slug === "mlm" ? (
+                <section className="sw-panel" style={{ marginBottom: 18 }}>
+                  <div className="sw-panel-head">
+                    <div>
+                      <h2>Binary Network Genealogy Tree</h2>
+                      <p>All distributors mapped across Left &amp; Right legs with live Group BV</p>
+                    </div>
+                  </div>
+                  <MlmNetworkTree
+                    rows={moduleData.members ?? []}
+                    currency={currency}
+                    compact
+                    onSelectMember={(row) => {
+                      const mod = config.modules.find((m) => m.id === "members");
+                      if (mod) setViewing({ module: mod, row });
+                    }}
+                  />
+                </section>
+              ) : (
+                softwareProfiles[config.slug] && (
+                  <IndustryWidget profile={softwareProfiles[config.slug]} />
+                )
               )}
             </>
           )}
@@ -697,6 +778,28 @@ export function SoftwareApp({ config }: { config: SoftwareConfig }) {
                   <p>{activeModule.description}</p>
                 </div>
                 <div className="sw-head-actions">
+                  {config.slug === "mlm" && activeModule.id === "members" && (
+                    <div className="sw-pill-toggle" role="tablist" aria-label="Network tree display mode">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={mlmViewMode === "tree"}
+                        className={mlmViewMode === "tree" ? "active" : ""}
+                        onClick={() => setMlmViewMode("tree")}
+                      >
+                        Tree Graph
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={mlmViewMode === "table"}
+                        className={mlmViewMode === "table" ? "active" : ""}
+                        onClick={() => setMlmViewMode("table")}
+                      >
+                        Table View
+                      </button>
+                    </div>
+                  )}
                   <button
                     type="button"
                     className="sw-btn"
@@ -714,37 +817,136 @@ export function SoftwareApp({ config }: { config: SoftwareConfig }) {
                 </div>
               </div>
 
-              <div className="sw-panel">
-                <div className="sw-table-toolbar">
-                  <div className="sw-filter-pills">
-                    <button
-                      type="button"
-                      className={`sw-filter-pill ${statusFilter === "All" ? "active" : ""}`}
-                      onClick={() => setStatusFilter("All")}
-                    >
-                      All ({(moduleData[activeModule.id] ?? []).length})
-                    </button>
-                    {(activeModule.statusOptions ?? []).map((st) => (
-                      <button
-                        key={st}
-                        type="button"
-                        className={`sw-filter-pill ${statusFilter === st ? "active" : ""}`}
-                        onClick={() => setStatusFilter(st)}
-                      >
-                        {st}
-                      </button>
-                    ))}
-                  </div>
-                  <input
-                    className="sw-table-search"
-                    type="search"
-                    placeholder={`Search ${activeModule.label.toLowerCase()}...`}
-                    value={tableSearch}
-                    onChange={(e) => setTableSearch(e.target.value)}
-                  />
-                </div>
+              {config.slug === "mlm" && activeModule.id === "payouts" && (() => {
+                const rows = moduleData.payouts ?? [];
+                const paidRows = rows.filter((r) => r.status === "Paid");
+                const procRows = rows.filter((r) => r.status === "Processing");
+                const pendRows = rows.filter((r) => r.status === "Pending");
+                const sumAmt = (list: RowItem[]) => list.reduce((a, r) => a + Number(r.amount ?? 0), 0);
+                return (
+                  <section className="sw-kpi-grid" aria-label="Payouts summary" style={{ marginBottom: 16 }}>
+                    <div className="sw-kpi">
+                      <span className="sw-kpi-label">Paid Out</span>
+                      <div className="sw-kpi-val">{currency}{sumAmt(paidRows).toLocaleString()}</div>
+                      <div className="sw-kpi-meta">
+                        <span className="sw-delta up">{paidRows.length} batches</span>
+                        <span>Settled</span>
+                      </div>
+                    </div>
+                    <div className="sw-kpi">
+                      <span className="sw-kpi-label">Processing</span>
+                      <div className="sw-kpi-val">{currency}{sumAmt(procRows).toLocaleString()}</div>
+                      <div className="sw-kpi-meta">
+                        <span className="sw-delta">{procRows.length} batches</span>
+                        <span>In bank queue</span>
+                      </div>
+                    </div>
+                    <div className="sw-kpi">
+                      <span className="sw-kpi-label">Pending Release</span>
+                      <div className="sw-kpi-val">{currency}{sumAmt(pendRows).toLocaleString()}</div>
+                      <div className="sw-kpi-meta">
+                        <span className="sw-delta down">{pendRows.length} batches</span>
+                        <span>Awaiting approval</span>
+                      </div>
+                    </div>
+                    <div className="sw-kpi">
+                      <span className="sw-kpi-label">Total Payouts</span>
+                      <div className="sw-kpi-val">{currency}{sumAmt(rows).toLocaleString()}</div>
+                      <div className="sw-kpi-meta">
+                        <span className="sw-delta up">{rows.length} total</span>
+                        <span>Cycle #48</span>
+                      </div>
+                    </div>
+                  </section>
+                );
+              })()}
 
-                <div className="sw-table-wrap">
+              {config.slug === "mlm" && activeModule.id === "wallets" && (() => {
+                const rows = moduleData.wallets ?? [];
+                const verifiedCount = rows.filter((r) => r.status === "Verified").length;
+                const lockedCount = rows.filter((r) => r.status === "Locked").length;
+                const totalBal = rows.reduce((a, r) => a + Number(r.balance ?? 0), 0);
+                const totalPending = rows.reduce((a, r) => a + Number(r.pending ?? 0), 0);
+                const totalWithdrawn = rows.reduce((a, r) => a + Number(r.withdrawn ?? 0), 0);
+                return (
+                  <section className="sw-kpi-grid" aria-label="E-Wallets summary" style={{ marginBottom: 16 }}>
+                    <div className="sw-kpi">
+                      <span className="sw-kpi-label">Available Balance</span>
+                      <div className="sw-kpi-val">{currency}{totalBal.toLocaleString()}</div>
+                      <div className="sw-kpi-meta">
+                        <span className="sw-delta up">{rows.length} wallets</span>
+                        <span>Ready to withdraw</span>
+                      </div>
+                    </div>
+                    <div className="sw-kpi">
+                      <span className="sw-kpi-label">Pending Withdrawals</span>
+                      <div className="sw-kpi-val">{currency}{totalPending.toLocaleString()}</div>
+                      <div className="sw-kpi-meta">
+                        <span className="sw-delta">{rows.filter((r) => Number(r.pending ?? 0) > 0).length} requests</span>
+                        <span>In progress</span>
+                      </div>
+                    </div>
+                    <div className="sw-kpi">
+                      <span className="sw-kpi-label">Lifetime Paid</span>
+                      <div className="sw-kpi-val">{currency}{totalWithdrawn.toLocaleString()}</div>
+                      <div className="sw-kpi-meta">
+                        <span className="sw-delta up">Disbursed</span>
+                        <span>All-time total</span>
+                      </div>
+                    </div>
+                    <div className="sw-kpi">
+                      <span className="sw-kpi-label">Wallet Health</span>
+                      <div className="sw-kpi-val">{verifiedCount} / {rows.length}</div>
+                      <div className="sw-kpi-meta">
+                        <span className={`sw-delta ${lockedCount > 0 ? "down" : "up"}`}>
+                          {lockedCount} locked
+                        </span>
+                        <span>Verified</span>
+                      </div>
+                    </div>
+                  </section>
+                );
+              })()}
+
+              <div className="sw-panel">
+                {config.slug === "mlm" && activeModule.id === "members" && mlmViewMode === "tree" ? (
+                  <MlmNetworkTree
+                    rows={moduleData[activeModule.id] ?? []}
+                    currency={currency}
+                    onSelectMember={(row) => setViewing({ module: activeModule, row })}
+                  />
+                ) : (
+                  <>
+                    <div className="sw-table-toolbar">
+                      <div className="sw-filter-pills">
+                        <button
+                          type="button"
+                          className={`sw-filter-pill ${statusFilter === "All" ? "active" : ""}`}
+                          onClick={() => setStatusFilter("All")}
+                        >
+                          All ({(moduleData[activeModule.id] ?? []).length})
+                        </button>
+                        {(activeModule.statusOptions ?? []).map((st) => (
+                          <button
+                            key={st}
+                            type="button"
+                            className={`sw-filter-pill ${statusFilter === st ? "active" : ""}`}
+                            onClick={() => setStatusFilter(st)}
+                          >
+                            {st}
+                          </button>
+                        ))}
+                      </div>
+                      <input
+                        className="sw-table-search"
+                        type="search"
+                        placeholder={`Search ${activeModule.label.toLowerCase()}...`}
+                        value={tableSearch}
+                        onChange={(e) => setTableSearch(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="sw-table-wrap">
                   <table className="sw-table">
                     <thead>
                       <tr>
@@ -785,6 +987,27 @@ export function SoftwareApp({ config }: { config: SoftwareConfig }) {
                             ))}
                             <td>
                               <div className="sw-row-actions">
+                                {config.slug === "mlm" &&
+                                  activeModule.id === "payouts" &&
+                                  String(row.status) !== "Paid" && (
+                                    <button
+                                      type="button"
+                                      className="sw-icon-btn"
+                                      style={{ color: "var(--sw-accent)", borderColor: "var(--sw-accent)" }}
+                                      onClick={() => handleReleaseMlmPayout(row)}
+                                    >
+                                      Release
+                                    </button>
+                                  )}
+                                {config.slug === "mlm" && activeModule.id === "wallets" && (
+                                  <button
+                                    type="button"
+                                    className="sw-icon-btn"
+                                    onClick={() => handleToggleMlmWallet(row)}
+                                  >
+                                    {String(row.status) === "Verified" ? "Lock" : "Verify"}
+                                  </button>
+                                )}
                                 <button
                                   type="button"
                                   className="sw-icon-btn"
@@ -814,6 +1037,8 @@ export function SoftwareApp({ config }: { config: SoftwareConfig }) {
                     </tbody>
                   </table>
                 </div>
+                  </>
+                )}
               </div>
             </>
           )}
